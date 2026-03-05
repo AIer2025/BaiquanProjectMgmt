@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百泉聚兴 - 项目管理系统 V2.0</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- ===== 左侧导航栏 ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h1>BQJX · DPMS</h1>
+                <small>百泉聚兴 · 项目管理系统 V2.0</small>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav">
+                <div class="loading-center" style="padding:20px 0;">
+                    <div class="spinner"></div>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                百泉聚兴(北京)科技有限公司<br>© 2026
+            </div>
+        </aside>
+
+        <!-- ===== 主内容区 ===== -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="btn btn-sm" id="menuBtn" style="display:none;" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+                    <h2>项目管理看板</h2>
+                    <span class="text-xs text-muted">2026年度</span>
+                </div>
+                <div class="top-bar-right">
+                    <span class="badge badge-success">Administrator</span>
+                    <span class="text-sm">系统管理员</span>
+                </div>
+            </div>
+
+            <div class="page-body">
+                <!-- 统计卡片 -->
+                <div class="stat-grid" id="dashboardStats">
+                    <div class="stat-card"><div class="stat-number">—</div><div class="stat-label">加载中...</div></div>
+                </div>
+
+                <!-- 项目卡片区 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>全部项目</h3>
+                        <button class="btn btn-sm btn-primary" onclick="showToast('请通过后端API创建项目','info')">+ 新建项目</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="projectGrid">
+                            <div class="loading-center"><div class="spinner"></div><span>加载中...</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        window.onload = async () => {
+            await buildSidebar('sidebarNav', null);
+            await renderDashboard();
+        };
+    </script>
+</body>
+</html>

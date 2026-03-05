@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目详情 - 百泉聚兴 DPMS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h1>BQJX · DPMS</h1>
+                <small>百泉聚兴 · 项目管理系统 V2.0</small>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav">
+                <div class="loading-center" style="padding:20px 0;"><div class="spinner"></div></div>
+            </nav>
+            <div class="sidebar-footer">百泉聚兴(北京)科技有限公司<br>© 2026</div>
+        </aside>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <div class="breadcrumb">
+                        <a href="index.html">项目看板</a>
+                        <span>/</span>
+                        <span id="breadcrumbProjectId">—</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <span class="badge badge-success">Administrator</span>
+                </div>
+            </div>
+
+            <div class="page-body">
+                <div class="card mb-20">
+                    <div class="flex-between mb-12">
+                        <h2 id="projTitle" style="font-size:18px;">加载中...</h2>
+                        <span id="projStatus"></span>
+                    </div>
+                    <div class="grid-2 gap-20">
+                        <div>
+                            <div class="text-sm text-muted mb-8">项目进度</div>
+                            <div class="flex-between mb-8">
+                                <span class="text-sm">完成率</span>
+                                <span class="font-bold font-mono text-accent" id="progressRate">0%</span>
+                            </div>
+                            <div class="progress-bar" style="height:10px;">
+                                <div class="progress-bar-fill" id="progressBar" style="width:0%;"></div>
+                            </div>
+                        </div>
+                        <div id="teamInfo">
+                            <div class="text-sm text-muted mb-8">项目团队</div>
+                            <div class="text-sm text-muted">加载中...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="warningContainer" class="mb-20"></div>
+
+                <div class="card mb-20">
+                    <div class="card-header">
+                        <h3 id="stepperTitle">项目阶段进度</h3>
+                        <div class="text-xs text-muted">
+                            <span class="badge badge-success badge-sm">✓</span> 已确认 &nbsp;
+                            <span class="badge badge-warning badge-sm">⏳</span> 待确认 &nbsp;
+                            点击阶段查看详情
+                        </div>
+                    </div>
+                    <ul class="stepper" id="stepper">
+                        <li class="step"><div class="step-circle">—</div><div class="step-label">加载中</div></li>
+                    </ul>
+                </div>
+
+                <div id="detailTabs">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="tab-phase">📋 阶段详情</div>
+                        <div class="tab" data-tab="tab-gantt">📊 甘特图</div>
+                        <div class="tab" data-tab="tab-issues">⚠ Issue管理</div>
+                        <div class="tab" data-tab="tab-deliverables">📄 成果物概览</div>
+                        <div class="tab" data-tab="tab-logs">📝 操作日志</div>
+                    </div>
+                    <div class="tab-content active" id="tab-phase">
+                        <div id="phaseDetailPanel">
+                            <div class="loading-center"><div class="spinner"></div><span>请点击上方阶段查看详情</span></div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="tab-gantt">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>项目甘特图 - 计划 vs 实际</h3>
+                                <span class="text-xs text-muted">蓝色=计划 / 绿色=已完成 / 红色竖线=今天</span>
+                            </div>
+                            <div class="card-body" id="ganttChart">
+                                <div class="loading-center"><div class="spinner"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="tab-issues">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Open Issue 管理</h3>
+                                <div class="flex gap-8">
+                                    <button class="btn btn-sm" onclick="loadIssues()">刷新</button>
+                                    <button class="btn btn-primary btn-sm" onclick="showCreateIssueModal()">+ 新建Issue</button>
+                                </div>
+                            </div>
+                            <div id="issueStatSummary" class="mb-16" style="padding:0 4px;"></div>
+                            <div class="card-body" id="issueList">
+                                <div class="loading-center"><div class="spinner"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="tab-deliverables">
+                        <div class="card">
+                            <div class="card-header"><h3>成果物交付状态（全项目）</h3></div>
+                            <div class="card-body" id="deliverablesList">
+                                <div class="text-sm text-muted">请在"阶段详情"中查看各阶段成果物</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="tab-logs">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>项目操作日志</h3>
+                                <button class="btn btn-sm" onclick="loadLogs()">刷新</button>
+                            </div>
+                            <div class="card-body" id="logList">
+                                <div class="loading-center"><div class="spinner"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Issue Modal -->
+    <div class="modal-overlay" id="createIssueModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>新建 Open Issue</h3>
+                <button class="modal-close" onclick="closeModal('createIssueModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Issue标题 *</label>
+                    <input type="text" class="form-control" id="newIssueTitle" placeholder="简要描述问题">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">详细描述</label>
+                    <textarea class="form-control" id="newIssueDesc" placeholder="详细描述"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">所属阶段</label>
+                        <select class="form-control" id="newIssuePhase"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">优先级</label>
+                        <select class="form-control" id="newIssuePriority">
+                            <option value="Low">Low - 低</option>
+                            <option value="Medium" selected>Medium - 中</option>
+                            <option value="High">High - 高</option>
+                            <option value="Critical">Critical - 紧急</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">指派给</label>
+                    <select class="form-control" id="newIssueAssignee">
+                        <option value="">未分配</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="closeModal('createIssueModal')">取消</button>
+                <button class="btn btn-primary" onclick="doCreateIssue()">创建Issue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/project-detail.js"></script>
+    <script>
+        window.onload = async function() {
+            // 立即设置面包屑（不依赖任何外部JS）
+            var pid = new URLSearchParams(window.location.search).get('id');
+            if (pid) {
+                document.getElementById('breadcrumbProjectId').textContent = pid;
+                document.title = pid + ' - 百泉聚兴 DPMS';
+            }
+            // 侧边栏独立加载，不阻塞主流程
+            if (typeof buildSidebar === 'function') {
+                buildSidebar('sidebarNav', pid).catch(function(e){ console.warn('侧边栏:', e); });
+            }
+            // 主流程
+            if (typeof initProjectDetail === 'function') {
+                await initProjectDetail();
+            } else {
+                document.getElementById('projTitle').textContent = '错误: JS文件加载失败，请按Ctrl+Shift+R强制刷新页面';
+                document.getElementById('warningContainer').innerHTML =
+                    '<div class="warning-box v3">⚠ JS文件加载失败(initProjectDetail未定义)。<br>请按 <b>Ctrl+Shift+R</b> 强制刷新浏览器缓存后重试。</div>';
+            }
+        };
+    </script>
+</body>
+</html>

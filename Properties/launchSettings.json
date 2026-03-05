@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "BaiquanProjectMgmt": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "index.html",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:53502;http://localhost:53501"
+    }
+  }
+}
